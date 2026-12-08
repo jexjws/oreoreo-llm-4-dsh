@@ -23,7 +23,7 @@ Oreo 中转站有两个特点让它很难手填：
 dsh plugin add -w /path/to/oreoreo-llm-4-dsh
 
 # 从 tarball 安装
-dsh plugin add -w /path/to/oreoreo-llm-4-dsh-0.1.0.tgz
+dsh plugin add -w /path/to/oreoreo-llm-4-dsh-0.1.4.tgz
 ```
 
 安装后在 **设置 → 模型 → 第三方模型提供商** 里会出现 `oreoreo` 卡片。
@@ -47,7 +47,7 @@ dsh plugin add -w /path/to/oreoreo-llm-4-dsh-0.1.0.tgz
 
 ## 内置模型目录
 
-默认写入以下 8 个模型，元数据取自上游 `GET /v1/models` 的 `limit` 与 `reasoning.effort`：
+默认写入以下 9 个模型，元数据取自上游 `GET /v1/models` 的 `limit` 与 `reasoning.effort`：
 
 | 模型 | 上下文 | 输出 | 思考层级 |
 |---|---|---|---|
@@ -56,11 +56,22 @@ dsh plugin add -w /path/to/oreoreo-llm-4-dsh-0.1.0.tgz
 | `gpt-sol-contributor` | 1,050,000 | 128,000 | low / medium / high / xhigh / max |
 | `gpt-terra-contributor` | 1,050,000 | 128,000 | none / low / medium / high / xhigh / max |
 | `glm-5.3-flash` | 1,000,000 | 131,072 | low / high / max |
+| `kimi-k3.1-pro` | 1,048,576 | 1,048,576 | low / high / max |
 | `muse-spark-1.3-contributor` | 1,048,576 | 131,072 | minimal / low / medium / high / xhigh |
 | `minimax-m3.1-flash` | 1,000,000 | 512,000 | low / medium / high / xhigh / max |
 | `gemini-4-argon` | 1,048,576 | 65,536 | low / medium / high |
 
 全部支持文本与图片输入。
+
+Kimi 的 `maxTokens` 与上下文同为 1,048,576：K3.1 把思维链算在输出预算里，上游
+`opencode.ai/inference/go/openai/v1/models` 就是这么标的（站点描述里的「256K」是旧文案）。
+
+中转站还挂着两个**不**收录的模型，它们不是通用对话模型：
+
+| 模型 | 为什么不收录 |
+|---|---|
+| `seedance-2.5` | 视频生成（`owned_by: task plugin`，只开 `openai` 端点，按秒/分辨率计费），DSH 的对话链路用不了 |
+| `ai-translate-web-ext-contributor` | 阅读蛙等翻译插件的专用别名，路由到 caffeine 的小模型，上下文 256K（网关实测 262,144 tokens），输出上限未公开；单独可以，放进通用目录只会误导 |
 
 ## 配置
 
