@@ -10,7 +10,7 @@
  *  2. the wire protocol is `openai-responses` — the station has retired
  *     `/v1/chat/completions`, so the page's default (`openai-completions`)
  *     answers 503;
- *  3. every model id is a house alias (`gpt-astra-contributor`), absent from
+ *  3. every model id is a house alias (`gpt-astra-contributor-maybe-degradation`), absent from
  *     pi-ai's installed catalog;
  *  4. each alias needs its own context window, output cap and modality facts,
  *     because nothing can interrogate a gateway for them;

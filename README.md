@@ -11,7 +11,7 @@ Oreo 中转站有两个特点让它很难手填：
 
 1. **只支持 Responses 协议**（`POST /v1/responses`），已停止支持 `/v1/chat/completions`。
    DSH 的「自定义模型 API」默认选的是 `openai-completions`，选错会直接 503。
-2. **模型名是自定义别名**（如 `gpt-astra-contributor`），内置目录里查不到，
+2. **模型名是自定义别名**（如 `gpt-astra-contributor-maybe-degradation`），内置目录里查不到，
    必须手写模型列表、上下文长度、输出上限、图片支持等元数据。
 
 手填一次要改十几个字段、容易漏；这个插件把这些常量固化下来，用户只提供一个密钥。
@@ -52,9 +52,9 @@ dsh plugin add -w /path/to/oreoreo-llm-4-dsh-0.1.4.tgz
 | 模型 | 上下文 | 输出 | 思考层级 |
 |---|---|---|---|
 | `deepseek-flash` | 1,000,000 | 384,000 | low / high / max |
-| `gpt-astra-contributor` | 1,050,000 | 128,000 | low / medium / high / xhigh / max |
-| `gpt-sol-contributor` | 1,050,000 | 128,000 | low / medium / high / xhigh / max |
-| `gpt-terra-contributor` | 1,050,000 | 128,000 | none / low / medium / high / xhigh / max |
+| `gpt-astra-contributor-maybe-degradation` | 1,050,000 | 128,000 | low / medium / high / xhigh / max |
+| `gpt-sol-contributor-maybe-degradation` | 1,050,000 | 128,000 | low / medium / high / xhigh / max |
+| `gpt-terra-contributor-maybe-degradation` | 1,050,000 | 128,000 | none / low / medium / high / xhigh / max |
 | `glm-5.3-flash` | 1,000,000 | 131,072 | low / high / max |
 | `kimi-k3.1-pro` | 1,048,576 | 1,048,576 | low / high / max |
 | `muse-spark-1.3-contributor` | 1,048,576 | 131,072 | minimal / low / medium / high / xhigh |
@@ -62,6 +62,11 @@ dsh plugin add -w /path/to/oreoreo-llm-4-dsh-0.1.4.tgz
 | `gemini-4-argon` | 1,048,576 | 65,536 | low / medium / high |
 
 全部支持文本与图片输入。
+
+> 2026-12-21 起，站点把三个 GPT 模型 ID 改为带 `-maybe-degradation` 后缀的新 ID，旧 ID 不再保留（调用会失败）。
+> 按站点 FAQ，该后缀表示上游曾出现故意降智的情况，本站无法确认原因，也无法提供有效应对方案；
+> 使用这类模型即表示你了解被标记的原因并自行承担随时降智的风险（可以询问站长）。
+> 旧版插件已写入 profile 的模型目录不会自动改名，需在「设置 → 模型 → oreoreo」重新保存卡片，或手动替换为上面的新 ID。
 
 Kimi 的 `maxTokens` 与上下文同为 1,048,576：K3.1 把思维链算在输出预算里，上游
 `opencode.ai/inference/go/openai/v1/models` 就是这么标的（站点描述里的「256K」是旧文案）。
